@@ -11,7 +11,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
 
   <TabItem label="DiscordHono">
 
-    ```ts "app.mount" "discordApp.fetch"
+    ```ts "mount" "discordApp.fetch"
     // index.ts
     import { DiscordHono } from 'discord-hono';
 
@@ -23,7 +23,8 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
     app.get("/", (c) => c.text("I like apples"));
 
     // Mount it
-    app.mount("/interactions", discordApp.fetch);
+    // app.mount("/interactions", discordApp.fetch); // Hono v4.x
+    app.all("/interactions", mount(discordApp.fetch)); // Hono v5.x
 
     export default app;
     ```
@@ -31,7 +32,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
   </TabItem>
   <TabItem label="createFactory">
 
-    ```ts "app.mount" "discordApp.fetch"
+    ```ts "mount" "discordApp.fetch"
     // index.ts
     import * as handlers from './handlers';
     import { factory } from './init';
@@ -42,7 +43,8 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
     const app = new Hono<{ Bindings: Env }>();
     app.get("/", (c) => c.text("I like apples"));
 
-    app.mount("/interactions", discordApp.fetch);
+    // app.mount("/interactions", discordApp.fetch); // Hono v4.x
+    app.all("/interactions", mount(discordApp.fetch)); // Hono v5.x
 
     export default app;
     ```
