@@ -176,3 +176,8 @@ const app = new DiscordHono({
   }),
 })
 ```
+
+### maxBodySize
+
+セキュリティとして、最大bodyサイズを制限します。  
+デフォルトでは1MB。

@@ -176,3 +176,8 @@ const app = new DiscordHono({
   }),
 })
 ```
+
+### maxBodySize
+
+As a security measure, the maximum body size is limited.  
+The default is 1 MB.
